@@ -1,0 +1,122 @@
+# ============================================================
+#  Job Bot configuration
+#  Copy this file to config.yaml and fill in YOUR details.
+# ============================================================
+
+resume_path: "resume.pdf"          # PDF or DOCX, relative to this folder or absolute
+
+profile:
+  first_name: "Tonmoy"
+  last_name: "Shivam"
+  email: "you@example.com"
+  phone: "+91 9XXXXXXXXX"
+  city: "Chennai"
+  country: "India"
+  linkedin: "https://www.linkedin.com/in/your-handle"
+  github: "https://github.com/your-handle"
+  portfolio: ""                    # personal site, leave blank if none
+  college: "SRM Institute of Science and Technology"
+  degree: "B.Tech"
+  major: "Computer Science and Engineering"
+  graduation_year: "2027"
+  cgpa: "8.5"
+  years_experience: "0"
+  current_company: ""              # blank = student / fresher
+  current_ctc: "0"
+  expected_ctc: "As per company standards"
+  notice_period: "Immediately"
+  willing_to_relocate: "Yes"
+  authorized_to_work_in_india: "Yes"
+  needs_sponsorship: "No"          # for roles outside India you usually would need it: "Yes"
+  gender: "Prefer not to say"      # used only when a form REQUIRES it
+  how_did_you_hear: "Company website"
+
+# Answers to any other question the bot sees. Key = regex matched against the
+# question label (case-insensitive). These win over everything else.
+custom_answers:
+  "hackerrank|leetcode|codechef": "https://leetcode.com/your-handle"
+  "available.*(join|start)|start date|joining": "Immediately"
+  "internship duration|how many months": "6 months"
+  "languages? (do you )?speak": "English, Hindi"
+
+# Cover letter used when no AI key is set. {title} and {company} are filled in.
+cover_letter_template: |
+  Dear Hiring Team at {company},
+
+  I am excited to apply for the {title} role. I am a {degree} student in
+  {major} at {college}, graduating in {graduation_year}. My projects and
+  coursework have given me hands-on experience with the skills this role asks
+  for, and I am eager to contribute and learn quickly in a professional setting.
+
+  I am available to start immediately and would welcome the chance to discuss
+  how I can help your team.
+
+  Regards,
+  {first_name} {last_name}
+
+# ------------------------------------------------------------
+# What to look for
+# ------------------------------------------------------------
+search:
+  keywords:                         # each one is searched separately
+    - "software engineer intern"
+    - "python developer"
+    - "machine learning intern"
+    - "data analyst"
+  locations: ["India", "Bangalore", "Chennai", "Hyderabad", "Pune", "Remote"]
+  include_remote: true
+  job_types: ["internship", "entry"]   # internship and/or entry
+  max_years_experience: 1              # skip jobs asking for more than this
+  title_must_contain_any: []           # e.g. ["engineer", "developer", "data", "intern"]; empty = no filter
+  title_exclude: ["senior", "sr.", "sr ", "lead", "manager", "principal", "staff", "director", "head of", "architect", " ii", " iii", "iv"]
+  posted_within_days: 7
+
+# ------------------------------------------------------------
+# Applying
+# ------------------------------------------------------------
+apply:
+  mode: "auto"                 # auto = submit by itself | dry_run = fill forms but never submit
+  min_score: 55                # 0-100 match score needed before the bot applies
+  daily_limit: 40              # total applications per day across all sites
+  per_site_limit:              # per-day caps (keep LinkedIn low to avoid account flags)
+    linkedin: 15
+    naukri: 15
+    internshala: 15
+    greenhouse: 15
+    lever: 15
+    ashby: 15
+  auto_accept_consent: true    # tick "I agree / I consent" boxes on application forms
+  headless: false              # true = invisible browser; keep false for LinkedIn/Naukri
+  delay_seconds: [4, 10]       # random pause between actions, looks less bot-like
+  skip_on_unknown_required: true   # skip a job if a required question can't be answered
+
+# ------------------------------------------------------------
+# Sources (turn on/off)
+# ------------------------------------------------------------
+sources:
+  greenhouse: true
+  lever: true
+  ashby: true
+  remotive: true        # remote job feed (links out; auto-applies only if it lands on Greenhouse/Lever/Ashby)
+  arbeitnow: true       # job feed (same as above)
+  linkedin: true        # Easy Apply only. Against LinkedIn's terms: account may be restricted.
+  naukri: true          # against Naukri's terms
+  internshala: true     # against Internshala's terms
+
+# Company career boards to scan. The slug is the part of the URL:
+#   boards.greenhouse.io/<slug>   jobs.lever.co/<slug>   jobs.ashbyhq.com/<slug>
+companies:
+  greenhouse: ["razorpay", "postman", "groww", "phonepe", "databricks", "stripe", "gitlab", "cloudflare"]
+  lever: ["cred", "meesho", "zeta", "upstox"]
+  ashby: ["notion", "ramp", "linear", "openai"]
+
+# ------------------------------------------------------------
+# Optional AI (much better answers to screening questions + better matching)
+# Set the ANTHROPIC_API_KEY environment variable to enable. Without it the bot
+# uses keyword matching and your custom_answers only.
+# ------------------------------------------------------------
+ai:
+  model: "claude-haiku-5-5"
+  use_for_scoring: true
+  use_for_questions: true
+  use_for_cover_letter: true

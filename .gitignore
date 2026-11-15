@@ -1,0 +1,19 @@
+# Personal settings and documents
+config.yaml
+*.pdf
+*.docx
+.env
+
+# Runtime data (job history, browser sessions/logins)
+data/
+*.db
+*.db-journal
+run_log.txt
+*.log
+_to_delete/
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
